@@ -35,6 +35,13 @@ De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
 | Naam | Soort | Type | Naamgeving|
 |-|-|-|-|
 |Hoofdschakelaar| helper | toggle | input_boolean.verlichting_kamer |
+| Daglichtsensor| helper | threshold | binary_sensor.daglicht_kamer |
+| Aanwezigheidssensor | helper | group | binary_sensor.aanwezigheid_kamer |
+| Scenes| scene| - | scene.kamer_normaal, scene.kamer_uit |
+| Selectiebox scene per kamer| helper | dropdown | input_select.scene_kamer |
+| Vertraging lampen uit| helper | timer | timer.uitschakelen_kamer |
+| Vertraging| helper | number | input_number.uitschakelen_ kamer |
+| Aanwezigheid overrule| helper | toggle | switch.geendetectie_kamer |
 
 * Hoofdschakelaar: light, input_boolean.verlichting_kamer
 * Daglichtsensor: threshold, binary_sensor.daglicht_kamer
