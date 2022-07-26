@@ -41,19 +41,9 @@ De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
 | Selectiebox scene per kamer| helper | dropdown | input_select.scene_kamer |
 | Vertraging lampen uit| helper | timer | timer.uitschakelen_kamer |
 | Vertraging| helper | number | input_number.uitschakelen_ kamer |
-| Aanwezigheid overrule| helper | toggle | switch.geendetectie_kamer |
+| Aanwezigheid overrule*| helper | toggle | switch.geendetectie_kamer |
 
-* Hoofdschakelaar: light, input_boolean.verlichting_kamer
-* Daglichtsensor: threshold, binary_sensor.daglicht_kamer
-* Aanwezigheidssensor: group, binary_sensor.aanwezigheid_kamer
-
-* Scenes: scene.kamer_normaal, scene.kamer_uit
-* Selectiebox scene per kamer: input_select.scene_kamer
-
-* Vertraging lampen uit: timer.uitschakelen_kamer
-* Vertraging: input_number.uitschakelen_ kamer
-* Aanwezigheid overrule: switch.geendetectie_kamer
-
+*Optioneel
 
 **Hoofdschakelaar**: Met deze entity wordt het licht aangedaan door de automatisering. Daarnaast kun je deze entiteit doorgeven aan je frontend/HomeKit om de verlichting handmatig te kunnen aansturen.
 **Daglichtsensor**: Deze sensor checkt de huidige gemeten aantal lux in de ruimte, en vergelijkt dit met een referentiewaarde. Het is mogelijk dit via de GUI in te stellen met een 'threshold'-sensor. N.B. Wanneer je gemiddelden/max/min van meerdere sensoren wilt gebruiken kun je een 'min/max/median-sensor' maken, en deze als input voor de thresholdsensor geven.
