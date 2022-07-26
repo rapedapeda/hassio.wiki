@@ -26,8 +26,20 @@ Er is alleen verlichting noodzakelijk als er onvoldoende natuurlijk licht is. Na
 
 De aanwezigheid van personen wordt in dit geval gedaan met binaire sensoren (PIR, microwave of mmwave), die wanneer getriggerd de aanwezigheid van personen (of huisdieren :() aantonen. Omdat een ruimte een combinatie van sensoren kan bevatten worden deze ondergebracht in een _binary sensor group_. Ik heb in mijn situatie nog geen noodzaak gevonden voor een Bayesian sensor. Niet altijd is aanwezigheid gewenst. Voor deze gevallen wordt een aparte input_boolean gebruikt die handmatig of automatisch kan worden ingeschakeld.
 
-### Schematisch
+### Structuur
 (Schematische weergave toevoegen)
+
+De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
+(vervang "kamer" voor de naam van de kamer, bijvoorbeeld "slaapkamer"; schrijf de naam aan een)
+
+* Hoofdschakelaar: input_boolean.verlichting_kamer
+* Daglichtsensor: threshold, binary_sensor.daglicht_kamer
+* Aanwezigheidssensor: group, binary_sensor.aanwezigheid_kamer
+
+* Scenes: scene.kamer_normaal, scene.kamer_uit
+* Selectiebox scene per kamer: input_select.scene_kamer
+
+* Aanwezigheid overrule: switch.detectieoverrule_kamer
 
 ### Sensoren en helpers
 Licht:
