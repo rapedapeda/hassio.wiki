@@ -22,14 +22,44 @@ Wanneer aan één van bovenstaande voorwaarde _niet_ wordt voldaan, dan is verli
 
 Verlichting in ruimtes is afhankelijk van een aantal variabelen: zo kan het zijn dat er een of meerdere lampen zijn. Deze wil je afhankelijk van de ruimte in een bepaalde standaard _scene_ laten schakelen. Daarnaast kan het ook zijn dat er af en toe speciale omstandigheden zijn waardoor er een alternatieve scene gewenst is.
 
+Er is alleen verlichting noodzakelijk als er onvoldoende natuurlijk licht is. Natuurlijk licht wordt per ruimte (op een maatgevende) locatie gemeten met een lichtsensor (Aqara of BH170). Om dit goed te kunnen finetunen is een template sensor gebruikt die de input van de lichtsensor vergelijkt met een _input_number_ helper die via de gebruikersinterface kan worden ingesteld. Als de gemeten waarde onder de drempelwaarde komt, dan is licht noodzakelijk. Een voordeel hiervan, ten opzichte van schakelen op tijd, is dat deze methode rekening houdt met het weer, of eventuele gordijnen die gesloten zijn.
 
+De aanwezigheid van personen wordt in dit geval gedaan met binaire sensoren (PIR, microwave of mmwave), die wanneer getriggerd de aanwezigheid van personen (of huisdieren :() aantonen. Omdat een ruimte een combinatie van sensoren kan bevatten worden deze ondergebracht in een _binary sensor group_. Ik heb in mijn situatie nog geen noodzaak gevonden voor een Bayesian sensor. Niet altijd is aanwezigheid gewenst. Voor deze gevallen wordt een aparte input_boolean gebruikt die handmatig of automatisch kan worden ingeschakeld.
 
 ### Schematisch
 (Schematische weergave toevoegen)
 
-### Helpers
+### Sensoren en helpers
+Licht:
+- Scenes (normaal, gedimd, volledig)
+- Input_select met de vier scenes (normaal, gedimd, volledig)
+- Input_boolean die de verlichting uiteindelijk schakelt (alleen deze knoppen geef ik door aan HomeKit)
 
+Lichtstatus
+- Lichtsensor [lux]
+- Input_number voor drempelwaarde licht
 
-###
+Aanwezigheid
+- Bewegingssensor(en)
+- Group waarin alle bewegingssensoren komen
+- Input_boolean als overrule
+
+### Automatisering inschakelen verlichting
+Wanneer is voldaan aan bovenstaande drie voorwaarden schakel dan de _huidige_ scene in (uit de input_select).
+
+De trigger voor is een state change van _aanwezigheid_ en de _lichtstatus. Als aanwezigheid naar aan gaat, dan geldt dat de lichtstatus als conditie nog steeds wordt meegenomen. Andersom: als het donker wordt, geldt aanwezigheid nog steeds als conditie. De actie is het inschakelen van de input_boolean van de verlichting van de desbetreffende ruimte.
+
+Wanneer de input_boolean van de verlichting is ingeschakeld (trigger) wordt de huidige scene (status input_select) geactiveerd (actie). Hiervoor is een aparte automatisering gebruikt.
+
+### Automatisering uitschakelen verlichting
+Wanneer niet meer is voldaan aan de drie voorwaarden, schakel dan de verlichting weer uit.
+
+De trigger voor is een state change van _aanwezigheid_ en de _lichtstatus. Als aanwezigheid naar uit gaat, dan geldt dat de lichtstatus als conditie nog steeds wordt meegenomen. Andersom: als het licht wordt, geldt aanwezigheid nog steeds als conditie. De actie is het uitschakelen van de input_boolean van de verlichting van de desbetreffende ruimte.
+
+### Automatisering scene aanpassen
+Wanneer de input_select met de scene voor de kamer wijzigt (trigger), én de verlichting is aan (conditie), dan wordt de verlichting aangepast (action).
+
+### Naamgeving
+Vervang 'ruimte' hieronder in de gewenste naam van de ruimte (zonder spaties), bijvoorbeeld: woonkamer, overloopeerste.
 
 ## Klimaat
