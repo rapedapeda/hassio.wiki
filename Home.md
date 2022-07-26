@@ -32,6 +32,10 @@ De aanwezigheid van personen wordt in dit geval gedaan met binaire sensoren (PIR
 De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
 (vervang "kamer" voor de naam van de kamer, bijvoorbeeld "slaapkamer"; schrijf de naam aan een)
 
+| Naam | Soort | Type | Naamgeving|
+|-|-|-|-|
+|Hoofdschakelaar| helper | toggle | input_boolean.verlichting_kamer |
+
 * Hoofdschakelaar: light, input_boolean.verlichting_kamer
 * Daglichtsensor: threshold, binary_sensor.daglicht_kamer
 * Aanwezigheidssensor: group, binary_sensor.aanwezigheid_kamer
