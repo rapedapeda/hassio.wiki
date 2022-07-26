@@ -2,7 +2,7 @@ Deze naslagpagina's beschrijven de functionaliteiten uit deze Home Assistant-con
 
 ## Inhoudsopgave
 1. Algemeen
-2. [Verlichting](##Verlichting)
+2. [Verlichting](#verlichting)
 3. Klimaat
 
 ## Algemeen
