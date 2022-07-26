@@ -39,7 +39,7 @@ De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
 | Aanwezigheidssensor | helper | group | binary_sensor.aanwezigheid_kamer |
 | Scenes| scene| - | scene.kamer_normaal, scene.kamer_uit |
 | Selectiebox scene per kamer| helper | dropdown | input_select.scene_kamer |
-| Vertraging lampen uit| helper | timer | timer.uitschakelen_kamer |
+| Vertraging lampen uit| helper | timer | timer.verlichting_kamer |
 | Aanwezigheid overrule*| helper | group | switch.geendetectie_kamer |
 
 *Optioneel
