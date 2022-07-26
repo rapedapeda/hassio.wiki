@@ -40,7 +40,6 @@ De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
 | Scenes| scene| - | scene.kamer_normaal, scene.kamer_uit |
 | Selectiebox scene per kamer| helper | dropdown | input_select.scene_kamer |
 | Vertraging lampen uit| helper | timer | timer.uitschakelen_kamer |
-| Vertraging| helper | number | input_number.uitschakelen_ kamer |
 | Aanwezigheid overrule*| helper | toggle | switch.geendetectie_kamer |
 
 *Optioneel
@@ -53,7 +52,6 @@ De volgende _helpers_ en _sensoren_ worden per kamer gebruikt:
 **Selectiebox scenes**: Met deze dropdown kan de scene per kamer automatisch en handmatig worden aangepast. Wanneer de hoofdschakelaar aan gaat, zorgt een automatisatie ervoor dat de juiste scene wordt uitgelezen en wordt geactiveerd.
 
 **Vertraging uit**: Deze timer wordt gestart als er geen aanwezigheid meer is gedetecteerd.
-**Vertraging**: De tijdsduur van de timer hierboven.
 **Aanwezigheid overrule**: een conditie die (wanneer 'aan') zorgt dat lampen niet worden ingeschakeld bij detectie van aanwezigheid.
 
 ***
